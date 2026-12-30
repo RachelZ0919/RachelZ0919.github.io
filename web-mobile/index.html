@@ -44,6 +44,26 @@
       </div>
     </div>
   
+<script src="./vconsole.min.js"></script>
+<script type="text/javascript">
+    // open web debugger console
+    window.VConsole && (window.vConsole = new VConsole({
+      onReady: function () {
+        // Keep the initial switch clear of the mission buttons. Respect saved drag positions.
+        var button = document.querySelector('#__vconsole .vc-switch');
+        var pos = this.switchPos;
+        if (!button || !pos || button.style.bottom) return;
+        button.style.right = 'calc(50% - ' + button.offsetWidth / 2 + 'px)';
+        button.style.bottom = 'calc(100% - ' + (button.offsetHeight + 6) + 'px)';
+        button.addEventListener('touchstart', function () {
+          var bounds = button.getBoundingClientRect();
+          pos.x = pos.endX = Math.round(window.innerWidth - bounds.right);
+          pos.y = pos.endY = Math.round(window.innerHeight - bounds.bottom);
+        }, { passive: true });
+      }
+    }));
+</script>
+
 
 <!-- Polyfills bundle. -->
 
